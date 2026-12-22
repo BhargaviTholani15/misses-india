@@ -37,6 +37,8 @@ a { color: inherit; }
 .split { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 6vw, 110px); }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 20; background: var(--night); color: #fff; padding: 12px 18px; }
 .skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 20px; height: 20px; flex: none; }
 
 .button { display: inline-block; margin-top: 32px; padding: 15px 28px; border-radius: 2px; background: var(--royal); color: #fff; font-weight: 500; text-decoration: none; transition: background .3s, transform .4s var(--ease), box-shadow .4s; }
 .button:hover { background: var(--night); transform: translateY(-3px); box-shadow: 0 14px 24px -12px #141b3099; }
@@ -257,6 +259,15 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
 .contact .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
 .contact .send .button { margin: 0; border: 0; font: 500 17px/1.3 Figtree, sans-serif; min-height: 52px; cursor: pointer; }
 .contact .send span { color: var(--soft); }
+.online { grid-column: 1; align-self: start; }
+#form { grid-row: span 2; }
+.online h2 { font-size: clamp(24px, 2vw, 30px); margin-bottom: 18px; }
+.online ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.online a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 14px 18px; background: var(--ivory); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px #141b3014; transition: translate .4s var(--ease), box-shadow .4s; }
+.online a:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px #22387855, 0 18px 30px -22px #141b3099; }
+.online .icon { width: 24px; height: 24px; color: var(--royal); }
+.online b { display: block; font-weight: 600; }
+.online small { display: block; color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }
 .thanks { padding: clamp(28px, 4vw, 60px); background: var(--ivory); }
 .thanks p { margin-top: 12px; }
 
@@ -270,9 +281,23 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
 .foot-links ul { display: flex; flex-wrap: wrap; gap: 4px 30px; }
 .foot-links a { display: inline-block; padding-block: 10px; text-decoration: none; }
 .foot-links a:hover { color: var(--rose); text-decoration: underline; text-underline-offset: 6px; }
+.foot-links:first-child { margin-top: 0; padding-top: 0; border-top: 0; } /* the Reach out page has no invitation above */
 .foot-end { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-top: 28px; font-size: 15px; }
 .foot-end p { margin: 0; max-width: 34em; }
 .telugu { font: 400 34px/1.5 Telugu, "Noto Serif Telugu", serif; color: var(--rose); }
+.foot .socials { gap: 10px; }
+.foot .socials a { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border: 1px solid #fbf7f43d; border-radius: 999px; transition: background-color .3s, color .3s, border-color .3s; }
+.foot .socials a:hover { background: var(--rose); border-color: var(--rose); color: var(--night); text-decoration: none; }
+.foot .socials .icon { width: 18px; height: 18px; }
+
+/* Social links on the screen's right edge, on wide screens; it stays readable over dark and light sections. */
+.rail { position: fixed; z-index: 15; right: 14px; top: 50%; translate: 0 -50%; display: grid; gap: 2px; padding: 7px 5px; border-radius: 999px; background: #fbf7f4e0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 12px 32px -14px #0c142980, inset 0 0 0 1px #c9a08c55; }
+.rail a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--night); transition: background-color .3s, color .3s, scale .3s; }
+.rail a:hover { background: var(--night); color: var(--rose); scale: 1.08; }
+.rail .icon { width: 17px; height: 17px; }
+@media (max-width: 1279px) { .rail { display: none; } }
+@media print { .rail { display: none; } }
+
 .foot :focus-visible, .letter :focus-visible, .finale :focus-visible { outline-color: #fff; }
 
 /* Motion: page turns between pages, and depth on scroll. Browsers without support simply show the content. */
@@ -294,16 +319,23 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
     .word:nth-child(3n) { animation-range: entry 40% cover 30%; }
     @keyframes word { from { transform: perspective(600px) translateY(.7em) rotateX(-75deg); opacity: 0; } }
     .letter figure img, .service figure img { animation: drift linear both; animation-timeline: view(); }
-    .calls span, .judged dl div, .service dl div { animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; transform-origin: 50% 100%; }
     .wall { view-timeline: --wall; }
     .wall-tilt > div { animation: slide linear both; animation-timeline: --wall; }
     .wall-tilt > div:nth-child(even) { animation-name: slide-back; }
     @keyframes slide { from { transform: translateY(4%); } to { transform: translateY(-26%); } }
     @keyframes slide-back { from { transform: translateY(-26%); } to { transform: translateY(4%); } }
-    .goals li, .path li { animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; transform-origin: 50% 100%; }
-    @keyframes stand { from { transform: perspective(900px) rotateX(-34deg) translateY(36px); } }
   }
 }
+main { overflow-x: clip; } /* cards still turned, waiting below the screen, must not widen the page */
+/* Scroll reveal (classes added by site.js). translate and scale are used, so a block's own transform is left alone. */
+.reveal { transition: opacity 1s var(--ease), translate 1.2s var(--ease), scale 1.2s var(--ease); }
+.reveal:not(.in) { opacity: 0; translate: 0 56px; scale: .97; }
+.card { transform-origin: 50% 100%; transition: opacity .8s var(--ease) calc(var(--i, 0) * 110ms), transform 1.3s var(--ease) calc(var(--i, 0) * 110ms); }
+.card:not(.in) { opacity: 0; transform: perspective(1100px) translate3d(0, 70px, -80px) rotateX(-38deg) rotateY(12deg); }
+@media (hover: hover) {
+  :is(.judged, .goals, .service, .work, .path) .card.in:hover { transform: perspective(1100px) translateY(-8px) rotateX(5deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -342,6 +374,7 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
   .finale figure { order: 0; min-height: 0; aspect-ratio: 1; -webkit-mask: linear-gradient(#000 60%, #0000); mask: linear-gradient(#000 60%, #0000); }
   .finale-text { padding-block: 8px 64px; }
   .contact, .contact form { grid-template-columns: 1fr; }
+  #form { grid-row: auto; }
   .top { padding-block: 8px; }
   .top > .menu { display: block; }
   .top nav[popover]:not(:popover-open) { display: none; }

@@ -20,3 +20,9 @@ CREATE TABLE IF NOT EXISTS login_failures (
   failed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY by_ip (ip, failed_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Social links and contact details edited on the admin page. Empty table: the website uses its built-in values.
+CREATE TABLE IF NOT EXISTS settings (
+  name VARCHAR(40) NOT NULL PRIMARY KEY,
+  value VARCHAR(300) NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

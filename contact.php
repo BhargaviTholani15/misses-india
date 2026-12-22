@@ -1,10 +1,5 @@
 <?php
 require __DIR__ . '/inc/site.php';
-if (!ENQUIRIES) {
-    header('Location: ' . url(), true, 302);
-    exit;
-}
-require __DIR__ . '/inc/enquiry.php';
 start_session();
 header('Cache-Control: no-store');
 
@@ -44,16 +39,19 @@ $state = fn(string $field) => isset($errors[$field]) ? " aria-invalid=\"true\" a
 $error = fn(string $field) => isset($errors[$field]) ? "<small id=\"$field-error\">" . e($errors[$field]) . '</small>' : '';
 
 $page = 'contact.php';
-$title = 'Contact Dr. Priya Darshini | Events, Press and Modelling';
-$description = 'Invite Dr. Priya Darshini, Mrs. India finalist and pediatrician, to an event, health talk, interview or brand shoot. Send your enquiry with this short form.';
+$title = 'Reach Out to Dr. Priya Darshini | Collaborations, Interviews';
+$description = 'Reach out to Dr. Priya Darshini, pediatrician and Mrs. India 2026 finalist, about a collaboration, interview or event. Send a message with this short form.';
 $schema = [['@type' => 'ContactPage', 'url' => url($page), 'name' => $title, 'about' => ['@id' => url() . '#priya']]];
 require __DIR__ . '/inc/header.php';
 ?>
 <section class="contact band">
   <div class="contact-text">
-    <h1>Contact</h1>
-    <p class="lead">For events, health talks, interviews and brand work with Dr. Priya Darshini, send a message here.</p>
-    <p>She is based in Kurnool, Andhra Pradesh. Please include the date and place if you are planning an event.</p>
+<?php $d = details() ?>
+    <h1>Reach out</h1>
+    <p class="lead">For a collaboration, an interview or an event with Dr. Priya Darshini, send a message here.</p>
+<?php if ($d['location'] !== ''): ?>
+    <p>She is based in <?= e($d['location']) ?>. Please include the date and place if you are planning an event.</p>
+<?php endif ?>
     <p>This form is not for medical advice. In an emergency, please go to your nearest hospital.</p>
   </div>
   <div id="form">
@@ -84,5 +82,18 @@ require __DIR__ . '/inc/header.php';
     </form>
 <?php endif ?>
   </div>
+<?php if (social() || contact_links()): ?>
+  <div class="online">
+    <h2>Find her online</h2>
+    <ul>
+<?php foreach (social() as $key => $href): ?>
+      <li><a href="<?= e($href) ?>" rel="me noopener" target="_blank"><?= icon($key) ?><span><b><?= DETAILS[$key][0] ?></b><small><?= e(handle($href)) ?></small></span></a></li>
+<?php endforeach ?>
+<?php foreach (contact_links() as $key => [$href, $text]): ?>
+      <li><a href="<?= e($href) ?>"><?= icon($key) ?><span><b><?= DETAILS[$key][0] ?></b><small><?= e($text) ?></small></span></a></li>
+<?php endforeach ?>
+    </ul>
+  </div>
+<?php endif ?>
 </section>
 <?php require __DIR__ . '/inc/footer.php';

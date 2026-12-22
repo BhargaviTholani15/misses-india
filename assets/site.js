@@ -100,6 +100,26 @@ if (!still && CSS.supports('animation-timeline: view()')) {
   });
 }
 
+/* Reveal on scroll, in every browser: blocks rise into place, and lists arrive like cards being dealt, one after another.
+   Nothing is hidden without JavaScript or with reduced motion. */
+if (!still && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.classList.add('in');
+    seen.unobserve(target);
+    target.addEventListener('transitionend', () => target.style.removeProperty('--i'), { once: true }); // later hover effects without the delay
+  }), { rootMargin: '0px 0px -10% 0px' });
+  const cards = 'dl, ol, ul, .calls';
+  const sort = parent => {
+    for (const el of parent.children) {
+      if (el.matches(cards)) [...el.children].forEach((card, i) => { card.classList.add('card'); card.style.setProperty('--i', i % 6); seen.observe(card); });
+      else if (el.querySelector(cards) || el.matches('.wall-text')) sort(el); // .wall-text is centred with translate, so its parts move instead
+      else if (!el.matches('.rise, [data-tilt], .wall-tilt, .clock, script')) { el.classList.add('reveal'); seen.observe(el); }
+    }
+  };
+  document.querySelectorAll('main section:not(.hero, .ramp)').forEach(sort);
+}
+
 /* Finale clock: each digit is a small block that rolls over when it changes. */
 const clock = document.querySelector('.clock');
 if (clock) {

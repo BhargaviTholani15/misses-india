@@ -1,7 +1,6 @@
 # Dr. Priya Darshini website
 
 Plain PHP 8 with one small MySQL database for the contact form. No build step.
-The contact form is switched off for now: set `ENQUIRIES` to `true` in `inc/site.php` to bring back the Contact page and its links.
 
 ## View it locally
 
@@ -15,6 +14,8 @@ in phpMyAdmin and import `database/priya_darshini.sql` into it. Then copy `inc/c
 ## Reading messages
 
 Open `/admin.php` and sign in. The user name and password are set in `inc/config.php`.
+There you read the messages from the Reach out page (`contact.php`) and, under "Social links and contact", change the social media links, email, phone and location shown on the site.
+That part needs the `settings` table: on a database set up before it existed, import `database/priya_darshini.sql` again (it only adds what is missing).
 To change the password, run this and paste the result into `ADMIN_HASH`:
 
     php -r "echo password_hash('NEW PASSWORD', PASSWORD_DEFAULT);"

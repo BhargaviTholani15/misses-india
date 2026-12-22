@@ -22,4 +22,31 @@ foreach ($cases as $i => [$change, $want]) {
     }
 }
 [$clean] = check_enquiry($good);
-echo $clean['name'] === 'Asha Rao' ? "ok\n" : "FAIL name not tidied\n";
+if ($clean['name'] !== 'Asha Rao') {
+    echo "FAIL name not tidied\n";
+    exit(1);
+}
+
+// Admin's social links and contact details
+$details = array_map(fn($d) => $d[1], DETAILS);
+$cases = [
+    [[], []],
+    [['instagram' => '', 'email' => '', 'phone' => '', 'location' => ''], []],
+    [['email' => 'team@example.com', 'phone' => '+91 90000 00000'], []],
+    [['instagram' => 'javascript://alert(1)'], ['instagram']],
+    [['youtube' => 'youtube.com/@x'], ['youtube']],
+    [['facebook' => 'https://example.com/' . str_repeat('x', 300)], ['facebook']],
+    [['email' => 'not an email'], ['email']],
+    [['phone' => 'call me'], ['phone']],
+    [['location' => str_repeat('x', 101)], ['location']],
+    [['threads' => ['x']], []],
+];
+foreach ($cases as $i => [$change, $want]) {
+    [$clean, $errors] = check_details(array_merge($details, $change));
+    if (array_keys($errors) !== $want) {
+        echo "FAIL details case $i: ", json_encode($errors), "\n";
+        exit(1);
+    }
+}
+[$clean] = check_details(['location' => "  Kurnool,\n Andhra Pradesh "]);
+echo $clean['location'] === 'Kurnool, Andhra Pradesh' && $clean['email'] === '' ? "ok\n" : "FAIL details not tidied\n";
