@@ -28,6 +28,7 @@
     <p>© <?= date('Y') ?> Dr. Kambala Priya Darshini. Pediatrician, neonatologist and model.<?= details()['location'] !== '' ? ' ' . e(details()['location']) . '.' : '' ?></p>
     <p lang="te" class="telugu">ప్రియదర్శిని</p>
   </div>
+  <p class="credit">Developed by <a href="https://pengwinsolutions.in" target="_blank" rel="noopener">Pengwin Solutions</a></p>
 </footer>
 <?php if (social()): ?>
 <nav class="rail" aria-label="Follow Dr. Priya Darshini">
