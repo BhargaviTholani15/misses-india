@@ -29,7 +29,7 @@ $wall = array_map(fn($c) => array_slice($c[0], 0, 1) + $c[1] + array_slice($c[0]
 require __DIR__ . '/inc/header.php';
 ?>
 <section class="hero">
-  <div class="hero-photo" data-depth="assets/img/backlit-portrait-depth.webp"><?= img('priya-darshini-backlit-portrait', 'Dr. Priya Darshini in black, with golden light behind her hair', '(max-width: 760px) 100vw, 50vw', true) ?><canvas aria-hidden="true"></canvas></div>
+  <div class="hero-photo" data-depth="assets/img/black-and-white-depth.webp"><?= img('priya-darshini-black-and-white-portrait', 'Black and white studio portrait of Dr. Priya Darshini', '(max-width: 760px) 100vw, 50vw', true) ?><canvas aria-hidden="true"></canvas></div>
   <div class="hero-text">
     <h1><span>Dr. Priya</span> <span>Darshini</span></h1>
     <p class="hero-role">Mrs. India finalist 2026, representing Andhra Pradesh</p>

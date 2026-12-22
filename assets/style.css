@@ -290,12 +290,17 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
 .foot .socials a:hover { background: var(--rose); border-color: var(--rose); color: var(--night); text-decoration: none; }
 .foot .socials .icon { width: 18px; height: 18px; }
 
-/* Social links on the screen's right edge, on wide screens; it stays readable over dark and light sections. */
+/* Social links on the screen's right edge; it stays readable over dark and light sections. */
 .rail { position: fixed; z-index: 15; right: 14px; top: 50%; translate: 0 -50%; display: grid; gap: 2px; padding: 7px 5px; border-radius: 999px; background: #fbf7f4e0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 12px 32px -14px #0c142980, inset 0 0 0 1px #c9a08c55; }
 .rail a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--night); transition: background-color .3s, color .3s, scale .3s; }
 .rail a:hover { background: var(--night); color: var(--rose); scale: 1.08; }
 .rail .icon { width: 17px; height: 17px; }
-@media (max-width: 1279px) { .rail { display: none; } }
+@media (max-width: 1279px) {
+  .rail { right: 0; padding: 5px 3px; border-radius: 14px 0 0 14px; transition: translate .4s cubic-bezier(.2,.7,.2,1); }
+  .rail a { width: 32px; height: 32px; }
+  .rail .icon { width: 15px; height: 15px; }
+  .rail.away:not(:focus-within) { translate: 110% -50%; }
+}
 @media print { .rail { display: none; } }
 
 .foot :focus-visible, .letter :focus-visible, .finale :focus-visible { outline-color: #fff; }

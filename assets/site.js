@@ -178,3 +178,14 @@ if (viewer) {
     if (e.key === 'ArrowRight') show(at + 1);
   });
 }
+
+/* On narrow screens the side bar would cover text while reading, so it slides away on scroll down and returns on scroll up. */
+{
+  const rail = document.querySelector('.rail');
+  let last = scrollY;
+  if (rail) addEventListener('scroll', () => {
+    if (Math.abs(scrollY - last) < 8) return;
+    rail.classList.toggle('away', scrollY > last && scrollY > 200);
+    last = scrollY;
+  }, { passive: true });
+}
