@@ -62,7 +62,7 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
 .hero-photo { position: absolute; inset: 0 0 0 auto; width: clamp(420px, 48vw, 105vh); animation: settle 2.2s var(--ease) backwards; -webkit-mask: linear-gradient(90deg, #0000 1%, #0006 20%, #000 46%); mask: linear-gradient(90deg, #0000 1%, #0006 20%, #000 46%); }
 .hero-photo > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 .hero-photo canvas { opacity: 0; }
-.hero::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(#0c142900, #0c1429cc); }
+.hero::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(#080e1f00, #080e1f); } /* ends in the walk's colour, so the two meet without a seam */
 .hero-text { position: relative; z-index: 1; padding: 0 var(--gutter) clamp(36px, 8vh, 90px); }
 .hero h1 { font-size: clamp(52px, min(8.4vw, 17vh), 168px); line-height: .98; letter-spacing: -.02em; margin-left: -.04em; perspective: 900px; }
 .hero h1 span { display: block; width: max-content; transform-origin: 0 100%; animation: name 1.5s .2s var(--ease) backwards; }
@@ -321,7 +321,7 @@ body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1
   .split, .work, .report, .behind, .intro { grid-template-columns: 1fr; }
   .hero { min-height: 620px; }
   .hero-photo { width: 100%; height: 74%; bottom: auto; -webkit-mask: linear-gradient(#000 62%, #0000); mask: linear-gradient(#000 62%, #0000); }
-  .hero::after { inset: 40% 0 0; background: linear-gradient(#0c142900, #0c1429 62%); }
+  .hero::after { inset: 40% 0 0; background: linear-gradient(#080e1f00, #080e1f 62%); }
   .hero h1 { font-size: min(17.5vw, 13vh); }
   .hero-text { padding-bottom: 30px; }
   .hero-role { max-width: none; }

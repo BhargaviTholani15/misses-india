@@ -10,7 +10,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 
 const NIGHT = '#080e1f';
 const GEM = '#14389e', WHITE = '#ffffff';
-const ARCHES = 7, STEP = 8, CROWN_Z = -2 - ARCHES * STEP - 1;
+const ARCHES = 7, STEP = 8, START = 9.5, CROWN_Z = -2 - ARCHES * STEP - 1;
 
 function painted(w, h, draw) {
   const c = document.createElement('canvas');
@@ -47,7 +47,7 @@ function archway(gold) {
     line.absarc(0, spring, W, Math.PI, 0, true);
     line.lineTo(W, 0);
     const curve = new T.CatmullRomCurve3(line.getSpacedPoints(400).map(q => new T.Vector3(q.x, q.y, 0)));
-    arch.add(new T.Mesh(new T.TubeGeometry(curve, 800, thick, 8), gold));
+    arch.add(new T.Mesh(new T.TubeGeometry(curve, 220, thick, 8), gold));
   }
   return arch;
 }
@@ -134,8 +134,9 @@ export async function start(section, pointer) {
 
   const loader = new T.TextureLoader();
   const washed = new T.MeshBasicMaterial({ map: glowPicture, color: '#8f6a86', transparent: true, opacity: .4, depthWrite: false, blending: T.AdditiveBlending });
+  const phone = matchMedia('(max-width: 760px)').matches; // phones get the 560px pictures: big ones stall the first frames
   const portraits = JSON.parse(section.dataset.portraits).map(([src, ratio, keep], i) => {
-    const picture = loader.load(src, t => renderer.initTexture(t));
+    const picture = loader.load(phone ? src.replace(/\.webp$/, '-560.webp') : src, t => renderer.initTexture(t));
     picture.colorSpace = T.SRGBColorSpace;
     picture.anisotropy = 8;
     const g = new T.Group(), w = 2.4, h = 3.2, part = ratio / (w / h); // every picture is cropped to 3:4, so pairs match
@@ -260,7 +261,7 @@ export async function start(section, pointer) {
   const fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     narrow = w / h < .85;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.75 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = narrow ? 60 : 45;
@@ -287,7 +288,7 @@ export async function start(section, pointer) {
     eye.y += (pointer.y - eye.y) * .05;
 
     const walk = clamp((p - .035) / .615), eased = walk < .85 ? walk * 1.0811 : 1 - (1 - walk) ** 2 * 3.603;
-    const z = 6.5 + (END + (narrow ? .75 : 0) - 6.5) * eased;
+    const z = START + (END + (narrow ? .75 : 0) - START) * eased; // starts far enough back to see the whole first arch
     const arrive = span(walk, .86, 1);
     camera.position.set(eye.x * .3 * (1 - arrive * .7), 1.75 - eye.y * .12 + Math.sin(z * 1.9) * .02 * (1 - arrive) + arrive * .25, z);
     camera.lookAt(eye.x * .1, 1.7 + arrive * (narrow ? .05 : .58), z - 6 + arrive * 2.95);
