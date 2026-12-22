@@ -1,0 +1,24 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(inc|tests|database)/ - [F]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+# Unknown addresses get the 404 page, wherever the site is installed
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
+
+AddType font/woff2 .woff2
+AddType image/webp .webp
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/xml
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options nosniff
+Header set Referrer-Policy strict-origin-when-cross-origin
+<FilesMatch "\.(css|js|woff2)$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+<FilesMatch "\.(webp|png|jpg)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>

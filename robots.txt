@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# At launch, add this line with the real domain:
+# Sitemap: https://YOUR-DOMAIN/sitemap.php
