@@ -1,5 +1,9 @@
 <?php
 require __DIR__ . '/inc/site.php';
+if (!ENQUIRIES) {
+    header('Location: ' . url(), true, 302);
+    exit;
+}
 require __DIR__ . '/inc/enquiry.php';
 start_session();
 header('Cache-Control: no-store');

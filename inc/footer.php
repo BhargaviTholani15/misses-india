@@ -1,14 +1,12 @@
 </main>
 <footer class="foot">
-<?php if ($page !== 'contact.php'): ?>
   <div class="foot-top">
     <div>
-      <p class="foot-call">Invite Dr. Priya Darshini</p>
-      <p>Events, health talks, interviews and brand work.</p>
+      <p class="foot-call">Follow her journey</p>
+      <p>From the hospital to the Mrs. India finale in Jaipur.</p>
     </div>
-    <a class="button light" href="contact.php">Send an enquiry</a>
+    <a class="button light" href="<?= SOCIAL['Instagram'] ?>" rel="me noopener" target="_blank">Instagram</a>
   </div>
-<?php endif ?>
   <div class="foot-links">
     <ul aria-label="Pages">
 <?php foreach (NAV as $file => $label): ?>

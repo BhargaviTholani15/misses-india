@@ -6,10 +6,10 @@ $description = 'Dr. Kambala Priya Darshini is a pediatrician, neonatologist and 
 $groups = require __DIR__ . '/inc/photos.php';
 // The walk, step by step: two portraits (file name => which part to keep when cropped, 0 left/top to 1), a title, a line.
 $walk = [
-    [['garden-pink-gown' => .1, 'yellow-dress' => .3], 'Born in Visakhapatnam', 'In Andhra Pradesh, the state she now represents.'],
-    [['smiling-close-up' => .72, 'airport-health-office-visakhapatnam' => .5], 'Doctor for children', 'MBBS, DCh and MRCPCH (UK).'],
+    [['garden-pink-gown' => .1, 'pearl-earring-portrait' => .5], 'Born in Visakhapatnam', 'In Andhra Pradesh, the state she now represents.'],
+    [['smiling-close-up' => .72, 'blue-shirt-portrait' => .5], 'Doctor for children', 'MBBS, DCh and MRCPCH (UK).'],
     [['blue-dress-portrait' => .4, 'black-and-white-portrait' => .5], 'Two years in the UK', 'A fellowship in the care of newborns.'],
-    [['magenta-dupatta' => .15, 'maroon-portrait' => .1], 'Consultant in Kurnool', 'Pediatrician and neonatologist at Gowri Gopal Hospital.'],
+    [['magenta-dupatta' => .15, 'heritage-courtyard-night' => .45], 'Consultant in Kurnool', 'Pediatrician and neonatologist at Gowri Gopal Hospital.'],
     [['sequin-evening-look' => .5, 'black-rose-sleeve' => 0], 'Wife, mother, model', 'She came back to a childhood dream.'],
     [['courtyard-black-dress' => .5, 'backlit-portrait' => .1], 'Mrs. India finalist 2026', 'Season 6 of Forever Star India.'],
 ];
@@ -29,12 +29,12 @@ $wall = array_map(fn($c) => array_slice($c[0], 0, 1) + $c[1] + array_slice($c[0]
 require __DIR__ . '/inc/header.php';
 ?>
 <section class="hero">
-  <div class="hero-photo" data-depth="assets/img/heritage-courtyard-depth.webp"><?= img('priya-darshini-heritage-courtyard-night', 'Dr. Priya Darshini in a lamp-lit heritage courtyard at night', '(max-width: 760px) 110vh, 80vw', true) ?><canvas aria-hidden="true"></canvas></div>
+  <div class="hero-photo" data-depth="assets/img/backlit-portrait-depth.webp"><?= img('priya-darshini-backlit-portrait', 'Dr. Priya Darshini in black, with golden light behind her hair', '(max-width: 760px) 100vw, 50vw', true) ?><canvas aria-hidden="true"></canvas></div>
   <div class="hero-text">
     <h1><span>Dr. Priya</span> <span>Darshini</span></h1>
     <p class="hero-role">Mrs. India finalist 2026, representing Andhra Pradesh</p>
     <p class="hero-sub">A pediatrician by profession, a model by passion.</p>
-    <p class="hero-links"><a class="button light" href="mrs-india.php">Her Mrs. India journey</a> <a class="more" href="contact.php">Invite her</a></p>
+    <p class="hero-links"><a class="button light" href="mrs-india.php">Her Mrs. India journey</a> <a class="more" href="about.php">Read her story</a></p>
   </div>
 </section>
 
@@ -71,7 +71,7 @@ require __DIR__ . '/inc/header.php';
 <section class="service">
   <figure><?= img('priya-darshini-by-the-window', 'Dr. Priya Darshini seated by a window full of leaves', '(max-width: 760px) 100vw, 42vw') ?></figure>
   <div>
-    <h2>Service beyond the hospital</h2>
+    <h2>Her work beyond the hospital</h2>
     <dl>
 <?php foreach ($work as $who => $text): ?>
       <div><dt><?= $who ?></dt><dd><?= $text ?></dd></div>

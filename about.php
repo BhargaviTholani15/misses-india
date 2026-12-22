@@ -40,7 +40,7 @@ require __DIR__ . '/inc/header.php';
 </section>
 
 <section class="band work">
-  <figure class="rise"><?= img('priya-darshini-airport-health-office-visakhapatnam', 'Dr. Priya Darshini at the Airport Health Organisation office in Visakhapatnam', '(max-width: 760px) 90vw, 36vw') ?></figure>
+  <figure class="rise"><?= img('priya-darshini-by-the-window', 'Dr. Priya Darshini seated by a window full of leaves', '(max-width: 760px) 90vw, 36vw') ?></figure>
   <div>
     <h2>Beyond the hospital</h2>
     <dl>

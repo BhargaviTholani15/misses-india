@@ -37,21 +37,17 @@ const starPicture = painted(128, 128, g => {
   g.beginPath(); g.arc(0, 0, 11, 0, 7); g.fill();
 });
 
-/* One arch: two slim gold lines following a Rajasthani cusped outline. */
+/* One arch: two slim rose-gold lines, straight sides and a round top, like a gallery doorway. */
 function archway(gold) {
   const arch = new T.Group();
-  for (const [grow, thick] of [[0, .028], [.17, .011]]) {
-    const W = 2.7 + grow, spring = 2.6, H = 2.0 + grow, lobes = 9, line = new T.Path();
-    const at = i => { const a = Math.PI * (1 - i / lobes); return [Math.cos(a) * W, spring + Math.sin(a) * H, a]; };
+  for (const [grow, thick] of [[0, .03], [.16, .011]]) {
+    const W = 2.55 + grow, spring = 3.1, line = new T.Path();
     line.moveTo(-W, 0);
     line.lineTo(-W, spring);
-    for (let i = 0; i < lobes; i++) {
-      const [x1, y1, a1] = at(i), [x2, y2, a2] = at(i + 1), a = (a1 + a2) / 2, out = i === (lobes - 1) / 2 ? .8 : .42;
-      line.quadraticCurveTo((x1 + x2) / 2 + Math.cos(a) * out, (y1 + y2) / 2 + Math.sin(a) * out, x2, y2);
-    }
+    line.absarc(0, spring, W, Math.PI, 0, true);
     line.lineTo(W, 0);
-    const curve = new T.CatmullRomCurve3(line.getSpacedPoints(420).map(q => new T.Vector3(q.x, q.y, 0)));
-    arch.add(new T.Mesh(new T.TubeGeometry(curve, 900, thick, 8), gold));
+    const curve = new T.CatmullRomCurve3(line.getSpacedPoints(400).map(q => new T.Vector3(q.x, q.y, 0)));
+    arch.add(new T.Mesh(new T.TubeGeometry(curve, 800, thick, 8), gold));
   }
   return arch;
 }

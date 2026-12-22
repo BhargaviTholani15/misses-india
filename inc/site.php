@@ -11,7 +11,9 @@ const SOCIAL = [
     'Facebook'  => 'https://www.facebook.com/share/1CXtzR1mDF/',
     'Threads'   => 'https://www.threads.com/@priya_darshini_kambala',
 ];
-const NAV = ['about.php' => 'About', 'mrs-india.php' => 'Mrs. India', 'gallery.php' => 'Gallery', 'contact.php' => 'Contact'];
+// The contact form is hidden for now: no Contact link anywhere, and contact.php goes to the home page. true brings it back.
+const ENQUIRIES = false;
+const NAV = ['about.php' => 'About', 'mrs-india.php' => 'Mrs. India', 'gallery.php' => 'Gallery'] + (ENQUIRIES ? ['contact.php' => 'Contact'] : []);
 
 function e(string $s): string
 {

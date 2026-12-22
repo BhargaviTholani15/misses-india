@@ -53,14 +53,14 @@ a { color: inherit; }
 .top nav a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat; transition: background-size .4s var(--ease); white-space: nowrap; }
 .top nav a:hover, .top nav a[aria-current] { background-size: 100% 1px; }
 
-body:has(.night, .hero) .top { color: var(--ivory); }
+body:has(.night, .hero) .top { color: var(--ivory); text-shadow: 0 1px 14px #0c1429, 0 0 4px #0c1429aa; }
 .menu { display: none; font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; }
 .top nav[popover] { position: static; margin: 0; padding: 0; border: 0; background: none; color: inherit; width: auto; height: auto; overflow: visible; }
 
 /* Hero: a full-height photo that shifts in depth (site.js), fading into the page's own night on the left */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; display: flex; align-items: flex-end; background: var(--night); color: var(--ivory); overflow: hidden; }
-.hero-photo { position: absolute; inset: 0 0 0 auto; width: 82vw; animation: settle 2.2s var(--ease) backwards; -webkit-mask: linear-gradient(90deg, #0000 1%, #0006 20%, #000 46%); mask: linear-gradient(90deg, #0000 1%, #0006 20%, #000 46%); }
-.hero-photo > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero-photo { position: absolute; inset: 0 0 0 auto; width: clamp(420px, 48vw, 105vh); animation: settle 2.2s var(--ease) backwards; -webkit-mask: linear-gradient(90deg, #0000 1%, #0006 20%, #000 46%); mask: linear-gradient(90deg, #0000 1%, #0006 20%, #000 46%); }
+.hero-photo > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 .hero-photo canvas { opacity: 0; }
 .hero::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(#0c142900, #0c1429cc); }
 .hero-text { position: relative; z-index: 1; padding: 0 var(--gutter) clamp(36px, 8vh, 90px); }
@@ -154,7 +154,7 @@ body:has(.night, .hero) .top { color: var(--ivory); }
 .letter p { max-width: 36em; font-size: clamp(17px, 1.3vw, 20px); }
 .letter .sign { margin-top: 30px; font: 400 clamp(22px, 1.8vw, 28px)/1.3 var(--display); color: var(--rose); }
 .letter figure, .service figure { position: relative; overflow: hidden; min-height: 100%; }
-.letter figure img, .service figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.letter figure img, .service figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 
 /* Service: photo filling the left edge, list on the right */
 .service { display: grid; grid-template-columns: 42fr 58fr; background: var(--blush); }

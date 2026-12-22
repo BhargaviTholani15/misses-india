@@ -33,7 +33,7 @@ $faq = [
 require __DIR__ . '/inc/header.php';
 ?>
 <section class="night">
-  <div class="night-photo"><?= img('priya-darshini-backlit-portrait', 'Dr. Priya Darshini in black with golden light behind her hair', '(max-width: 760px) 100vw, 45vw', true) ?></div>
+  <div class="night-photo"><?= img('priya-darshini-heritage-courtyard-night', 'Dr. Priya Darshini in a lamp-lit heritage courtyard at night', '(max-width: 760px) 100vw, 45vw', true) ?></div>
   <div class="night-text">
     <h1>Mrs. India finalist 2026</h1>
     <p class="lead">Dr. Priya Darshini represents Andhra Pradesh in Season 6 of Forever Star India, in the Mrs. category for married women.</p>

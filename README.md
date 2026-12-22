@@ -1,6 +1,7 @@
 # Dr. Priya Darshini website
 
 Plain PHP 8 with one small MySQL database for the contact form. No build step.
+The contact form is switched off for now: set `ENQUIRIES` to `true` in `inc/site.php` to bring back the Contact page and its links.
 
 ## View it locally
 
